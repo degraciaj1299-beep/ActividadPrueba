@@ -1,0 +1,347 @@
+
+
+/* =====================
+   VARIABLES DEL TEMA
+===================== */
+:root{
+  --navy:#1B3A5C;
+  --navy-dark:#132A42;
+  --teal:#0891B2;
+  --teal-dark:#0E7490;
+  --green:#15803D;
+  --red:#DC2626;
+
+  --bg:#F6F8FB;
+  --surface:#FFFFFF;
+  --text:#0F172A;
+  --muted:#475569;
+  --border:#E2E8F0;
+
+  --radius:12px;
+  --shadow-sm:0 4px 12px rgba(15,23,42,.08);
+  --shadow-md:0 12px 28px rgba(15,23,42,.12);
+
+  --font:'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+}
+
+/* =====================
+   BASE
+===================== */
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+.container{
+  width:min(980px,92%);
+  margin:0 auto;
+}
+
+h1,h2,h3{
+  color:var(--navy);
+  margin-top:0;
+}
+
+p{
+  margin:8px 0;
+}
+
+.muted{
+  color:var(--muted);
+}
+
+/* =====================
+   HEADER
+===================== */
+.site-header{
+  background:linear-gradient(135deg,var(--navy),var(--navy-dark));
+  color:#fff;
+  padding:18px 0;
+}
+
+.header-content{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  font-size:18px;
+}
+
+.logo-icon{
+  background:rgba(255,255,255,.15);
+  padding:6px 10px;
+  border-radius:8px;
+}
+
+.header-tagline{
+  margin:0;
+  font-size:14px;
+  opacity:.9;
+}
+
+/* =====================
+   NAVBAR
+===================== */
+.site-nav{
+  background:var(--teal);
+}
+
+.nav-list{
+  list-style:none;
+  margin:0;
+  padding:10px 0;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.nav-link{
+  color:#fff;
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:500;
+  transition:all .2s ease;
+}
+
+.nav-link:hover{
+  background:rgba(255,255,255,.2);
+}
+
+.nav-link.active{
+  background:rgba(255,255,255,.35);
+  font-weight:700;
+}
+
+/* =====================
+   MAIN CONTENT
+===================== */
+.site-main{
+  padding:30px 0;
+}
+
+/* Card contenedora */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow-sm);
+}
+
+/* =====================
+   FORMULARIOS
+===================== */
+.form{
+  margin-top:15px;
+}
+
+.field{
+  margin-bottom:15px;
+}
+
+.label{
+  display:block;
+  margin-bottom:6px;
+  font-weight:600;
+  color:var(--muted);
+}
+
+.input, input, textarea, select{
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  font-size:14px;
+  transition:all .2s ease;
+}
+
+.input:focus, input:focus, textarea:focus, select:focus{
+  outline:none;
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(8,145,178,.2);
+}
+
+/* Input con botón al lado (toggle password) */
+.input-group{
+  display:flex;
+  gap:8px;
+}
+
+.input-group input{
+  flex:1;
+}
+
+/* =====================
+   BOTONES
+===================== */
+.btn-primary,
+button[type="submit"]{
+  background:var(--teal);
+  color:#fff;
+  border:none;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  transition:.2s ease;
+}
+
+.btn-primary:hover,
+button[type="submit"]:hover{
+  background:var(--teal-dark);
+}
+
+.btn-secondary{
+  background:#E2E8F0;
+  border:1px solid var(--border);
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.btn-secondary:hover{
+  background:#CBD5E1;
+}
+
+.btn-ghost{
+  background:transparent;
+  border:1px solid var(--border);
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* Botones alineados */
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+  flex-wrap:wrap;
+}
+
+/* =====================
+   FLASH MESSAGES
+===================== */
+.flash-container{
+  margin-top:15px;
+}
+
+.flash{
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:10px;
+  border:1px solid transparent;
+}
+
+.flash-success{
+  background:rgba(21,128,61,.1);
+  border-color:rgba(21,128,61,.3);
+  color:var(--green);
+}
+
+.flash-danger{
+  background:rgba(220,38,38,.1);
+  border-color:rgba(220,38,38,.3);
+  color:var(--red);
+}
+
+.flash-info{
+  background:rgba(8,145,178,.1);
+  border-color:rgba(8,145,178,.3);
+  color:var(--teal-dark);
+}
+
+/* =====================
+   TABLAS (usuarios)
+===================== */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+}
+
+th, td{
+  padding:10px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+}
+
+th{
+  background:rgba(8,145,178,.08);
+  color:var(--navy);
+}
+
+/* =====================
+   FOOTER
+===================== */
+.site-footer{
+  background:var(--navy);
+  color:#fff;
+  text-align:center;
+  padding:18px 0;
+  margin-top:30px;
+}
+
+/* ── Encabezado de sección con título + botón ── */
+.section-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 10px;
+margin-bottom: 6px;
+}
+/* ── Botones pequeños para la tabla CRUD ── */
+.btn-sm {
+padding: 4px 10px;
+border-radius: 7px;
+font-size: 12px;
+font-weight: 600;
+text-decoration: none;
+cursor: pointer;
+border: none;
+display: inline-block;
+transition: .2s ease;
+}
+.btn-info { background: #DBEAFE; color: #1D4ED8; }
+.btn-info:hover { background: #BFDBFE; }
+.btn-edit { background: #FEF3C7; color: #92400E; }
+.btn-edit:hover { background: #FDE68A; }
+.btn-danger { background: #FEE2E2; color: #DC2626; }
+.btn-danger:hover { background: #FECACA; }
+/* ── Botón eliminar de tamaño completo (ficha detalle) ── */
+.btn-danger-full {
+background: #DC2626; color: #fff;
+border: none; padding: 10px 18px;
+border-radius: 10px; cursor: pointer;
+font-weight: 600; transition: .2s ease;
+}
+.btn-danger-full:hover { background: #B91C1C; }
+/* ── Ficha de detalle de usuario ── */
+.detail-grid { display: flex; flex-direction: column; margin-top: 16px; }
+.detail-row {
+display: flex; gap: 16px; padding: 10px 0;
+border-bottom: 1px solid var(--border);
+}
+.detail-label { min-width: 130px; font-weight: 600; color: var(--muted); }
+.detail-value { font-size: 15px; }
+/* ── flash-warning (para mensajes de eliminación) ── */.flash-warning {
+background: rgba(217,119,6,.1);
+border-color: rgba(217,119,6,.3);
+color: #92400E;
+}

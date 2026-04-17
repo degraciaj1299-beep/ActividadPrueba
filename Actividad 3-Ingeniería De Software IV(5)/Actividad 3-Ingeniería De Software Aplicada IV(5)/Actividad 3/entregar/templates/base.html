@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+    <meta charset='UTF-8'>
+    <title>{% block title %}FlaskApp{% endblock %} | Actividad </title>
+    <link rel='stylesheet'
+          href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+  <!-- HEADER: visible en todas las páginas -->
+  <header class='site-header'>
+    <div class='container'>
+      <div class='header-content'>
+        <div class='logo'>
+          <span class='logo-icon'>&#9670;</span>
+          <span class='logo-text'>FlaskApp</span>
+        </div>
+        <p class='header-tagline'>Sistema de Registro &mdash; Actividad</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV: marca el enlace activo con Jinja2 -->
+  <nav class='site-nav'>
+    <div class='container'>
+      <ul class='nav-list'>
+        <li>
+          <a href="{{ url_for('inicio') }}"
+             class='nav-link
+             {% if request.endpoint == 'inicio' %}active{% endif %}'>
+            &#8962; Inicio
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('registro') }}"
+             class='nav-link
+             {% if request.endpoint == 'registro' %}active{% endif %}'>
+            &#43; Registro
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('lista_usuarios') }}"
+             class='nav-link
+             {% if request.endpoint == 'lista_usuarios' %}active{% endif %}'>
+            &#9776; Usuarios
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MENSAJES FLASH: get_flashed_messages() los recupera y vacía -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class='flash-container container'>
+        {% for categoria, mensaje in messages %}
+          <div class='flash flash-{{ categoria }}'>
+            {{ mensaje }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- CONTENIDO: cada página rellena este bloque -->
+  <main class='site-main'>
+    <div class='container'>
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <!-- FOOTER: visible en todas las páginas -->
+  <footer class='site-footer'>
+    <div class='container'>
+      <p>Python con Flask</p>
+      <p>UTP</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

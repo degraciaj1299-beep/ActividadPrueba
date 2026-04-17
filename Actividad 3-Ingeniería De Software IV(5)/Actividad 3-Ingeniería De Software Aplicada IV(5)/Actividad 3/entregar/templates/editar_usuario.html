@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Usuario | Sistema{% endblock %}
+
+{% block content %}
+
+<section class="card">
+
+    <div class="section-header">
+        <h1>Editar Usuario</h1>
+        <a href="{{ url_for('lista_usuarios') }}" class="btn-ghost">&larr; Volver</a>
+    </div>
+
+    {% if errores %}
+    <div class="alert alert-danger">
+        <strong>Corrige los siguientes errores:</strong>
+        <ul>
+            {% for e in errores %}
+            <li>{{ e }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <form action="{{ url_for('editar_usuario', usuario_id=usuario['id']) }}" method="POST" class="form">
+
+        <!-- ================= DATOS ================= -->
+        <div class="card" style="margin-bottom:15px;">
+
+            <h3>Datos actuales</h3>
+
+            <div class="field">
+                <label>Nombre</label>
+                <input class="input" type="text" name="nombre"
+                    value="{{ datos.nombre if datos else usuario['nombre'] }}" required>
+            </div>
+
+            <div class="field">
+                <label>Apellido</label>
+                <input class="input" type="text" name="apellido"
+                    value="{{ datos.apellido if datos else usuario['apellido'] }}" required>
+            </div>
+
+            <div class="field">
+                <label>Correo</label>
+                <input class="input" type="email" name="correo"
+                    value="{{ datos.correo if datos else usuario['correo'] }}" required>
+            </div>
+
+            <!-- ================= CONTRASEÑA ACTUAL CON OJO ================= -->
+            <div class="field">
+                <label>Contraseña actual</label>
+
+                <div class="input-group">
+
+                    <input
+                        class="input"
+                        type="password"
+                        id="passwordActual"
+                        value="{{ usuario['password'] }}"
+                        readonly
+                    >
+
+                    <button
+                        type="button"
+                        class="btn-secondary"
+                        onclick="togglePwd('passwordActual', this)"
+                        title="Mostrar/Ocultar contraseña"
+                    >
+                        👁
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= NUEVA CONTRASEÑA ================= -->
+        <div class="card">
+
+            <h3>Nueva contraseña (opcional)</h3>
+
+            <div class="field">
+                <label>Nueva contraseña</label>
+                <input class="input" type="password" name="password" placeholder="Nueva contraseña">
+            </div>
+
+            <div class="field">
+                <label>Confirmar contraseña</label>
+                <input class="input" type="password" name="confirmar" placeholder="Confirmar nueva contraseña">
+            </div>
+
+        </div>
+
+        <!-- ================= BOTONES ================= -->
+        <div class="actions">
+            <button class="btn-primary" type="submit">
+                Guardar cambios
+            </button>
+
+            <a href="{{ url_for('lista_usuarios') }}" class="btn-ghost">
+                Cancelar
+            </a>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

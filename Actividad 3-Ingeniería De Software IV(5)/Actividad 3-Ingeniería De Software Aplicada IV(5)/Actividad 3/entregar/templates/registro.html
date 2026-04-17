@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Registro de usuario | Flask{% endblock %}
+
+{% block content %}
+
+<section class="card">
+
+  <h1>Registro de usuario</h1>
+
+  <p class="muted">
+    Complete el formulario. La validación principal se realiza en el servidor (Flask).
+  </p>
+
+  {% if errores %}
+    <div class="alert alert-danger" role="alert">
+      <strong>Por favor, corrige lo siguiente:</strong>
+      <ul>
+        {% for error in errores %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form action="{{ url_for('registro') }}" method="post" class="form" novalidate>
+
+    <!-- NOMBRE -->
+    <div class="field">
+      <label class="label" for="nombre">Nombre</label>
+
+      <input
+        class="input"
+        type="text"
+        id="nombre"
+        name="nombre"
+        placeholder="Nombre"
+        value="{{ datos.nombre if datos else '' }}"
+        required
+      >
+    </div>
+
+    <!-- APELLIDO -->
+    <div class="field">
+      <label class="label" for="apellido">Apellido</label>
+
+      <input
+        class="input"
+        type="text"
+        id="apellido"
+        name="apellido"
+        placeholder="Apellido"
+        value="{{ datos.apellido if datos else '' }}"
+        required
+      >
+    </div>
+
+    <!-- CORREO (CORREGIDO) -->
+    <div class="field">
+      <label class="label" for="correo">Correo</label>
+
+      <input
+        class="input"
+        type="email"
+        id="correo"
+        name="correo"
+        placeholder="correo@ejemplo.com"
+        value="{{ datos.correo if datos else '' }}"
+        required
+      >
+    </div>
+
+    <!-- CONTRASEÑA -->
+    <div class="field">
+      <label class="label" for="password">Contraseña</label>
+
+      <div class="input-group">
+        <input
+          class="input"
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Mínimo 6 caracteres"
+          required
+        >
+
+        <button
+          class="btn-secondary"
+          type="button"
+          onclick="togglePwd('password', this)"
+        >
+          👁
+        </button>
+      </div>
+    </div>
+
+    <!-- CONFIRMAR -->
+    <div class="field">
+      <label class="label" for="confirmar">Confirmar contraseña</label>
+
+      <div class="input-group">
+        <input
+          class="input"
+          type="password"
+          id="confirmar"
+          name="confirmar"
+          placeholder="Repite la contraseña"
+          required
+        >
+
+        <button
+          class="btn-secondary"
+          type="button"
+          onclick="togglePwd('confirmar', this)"
+        >
+          👁
+        </button>
+      </div>
+    </div>
+
+    <!-- BOTONES -->
+    <div class="actions">
+      <button class="btn-primary" type="submit">
+        Registrar
+      </button>
+
+      <button class="btn-ghost" type="reset">
+        Limpiar
+      </button>
+    </div>
+
+  </form>
+
+</section>
+
+{% endblock %}

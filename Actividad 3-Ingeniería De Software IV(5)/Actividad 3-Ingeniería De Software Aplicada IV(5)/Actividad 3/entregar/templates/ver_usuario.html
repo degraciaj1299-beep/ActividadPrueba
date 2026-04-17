@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Ver Usuario | Actividad{% endblock %}
+{% block content %}
+
+<section class="card">
+<div class="section-header">
+    <h1>Detalle del usuario</h1>
+    <a href="{{ url_for("lista_usuarios") }}" class="btn-ghost">
+        &larr; Volver
+    </a>
+</div>
+{#
+usuario es un objeto sqlite3.Row.
+Se accede por nombre de columna: usuario["nombre"], usuario["correo"]
+#}
+<div class="detail-grid">
+    <div class="detail-row">
+        <span class="detail-label">ID</span>
+        <span class="detail-value"># {{ usuario[0] }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Nombre</span>
+        <span class="detail-value">{{ usuario[1] }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Apellido</span>
+        <span class="detail-value">{{ usuario["apellido"] }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Correo</span>
+        <span class="detail-value">{{ usuario["correo"] }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Registrado el</span>
+        <span class="detail-value">{{ usuario["creado_en"] }}</span>
+    </div>
+</div>
+<div class="actions" style="margin-top:20px;">
+    <a href="{{ url_for("editar_usuario", usuario_id=usuario["id"]) }}"
+    class="btn-primary">Editar</a>
+    <form action="{{ url_for("eliminar_usuario",
+    usuario_id=usuario["id"]) }}"
+    method="post" style="display:inline;"
+    onsubmit="return confirmarEliminar(
+    ' Eliminar');">
+    <button type="submit" class="btn-danger-full">Eliminar</button>
+    </form>
+</div>
+</section>
+{% endblock %}

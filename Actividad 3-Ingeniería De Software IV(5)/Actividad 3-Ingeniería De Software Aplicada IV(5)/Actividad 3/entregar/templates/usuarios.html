@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+
+{% block title %}Usuarios registrados | Actividad {% endblock %}
+
+{% block content %}
+
+<section class="card">
+
+  <h1>Usuarios registrados</h1>
+  <p class="muted">
+    Datos Almacenados en <code>usuarios.db</code>(SQLite).
+    Persistnestes aunque reinicies el servidor o cierres la aplicación.
+  </p>
+
+
+  {% if not usuarios %}
+    <div class="alert alert-info" role="alert">
+      Aún no hay usuarios registrados. Ve a <a href="{{ url_for('registro') }}">Registro</a> para agregar uno.
+    </div>
+  {% else %}
+
+    <!-- Tabla de usuarios -->
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Correo</th>
+            <th>Creado en</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          
+          {% for u in usuarios %}
+            <tr>
+              <td>{{ u[0] }}</td>          
+              <td>{{ u[1] }}</td>
+              <td>{{ u["apellido"] }}</td>
+              <td>{{ u["correo"] }}</td>
+              <td class="muted">{{ u["creado_en"][:16]}}</td>
+              <td>
+                {# VER: GET /usuarios/<id> #}
+                <a href="{{ url_for("ver_usuario", usuario_id=u[0]) }}"
+                class="btn-sm btn-info">Ver</a>
+                {# EDITAR: GET /usuarios/<id>/editar #}
+                <a href="{{ url_for("editar_usuario", usuario_id=u["id"]) }}"
+                class="btn-sm btn-edit">Editar</a>
+                {# ELIMINAR: POST /usuarios/<id>/eliminar
+                Nota: usamos form method="post" porque un <a> solo hace GET.
+                onsubmit llama a confirmarEliminar() en main.js. #}
+                <form action="{{ url_for("eliminar_usuario",
+                  usuario_id=u["id"]) }}"
+                  method="post" style="display:inline;"
+                  onsubmit="return confirmarEliminar(
+                  'usuario');">
+                  <button type="submit" class="btn-sm btn-danger">
+                    Eliminar
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+
+      </table>
+    </div>
+
+  {% endif %}
+
+</section>
+
+{% endblock %}

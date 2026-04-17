@@ -1,0 +1,114 @@
+{# 
+    index.html
+    Página de inicio de la aplicación.
+    Extiende la plantilla base.html para reutilizar header, navbar y footer.
+#}
+
+{% extends "base.html" %}
+
+{% block title %}Inicio | Sistema de Usuarios{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO PRINCIPAL ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Sistema de Usuarios</h1>
+
+        <p>
+            Esta aplicación demuestra el uso de 
+            <strong>Flask</strong> con <strong>SQLite</strong>
+            para implementar un sistema completo de gestión de usuarios.
+        </p>
+
+        <p>
+            Total de usuarios registrados:
+            <strong>{{ total }}</strong>
+        </p>
+
+        <a href="{{ url_for('registro') }}" class="btn-primary">
+            Registrar Usuario
+        </a>
+
+        <br><br>
+
+        <a href="{{ url_for('lista_usuarios') }}" class="btn-secondary">
+            Ver Usuarios
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SECCIÓN EXPLICATIVA ================= -->
+
+<section class="card">
+
+    <h2>Tecnologías utilizadas</h2>
+
+    <ul>
+        <li>Flask como framework backend</li>
+        <li>SQLite como base de datos</li>
+        <li>Templates con Jinja2</li>
+        <li>Métodos HTTP: GET y POST</li>
+        <li>Operaciones CRUD completas</li>
+    </ul>
+
+</section>
+
+
+<!-- ================= EJEMPLO DE SINTAXIS JINJA ================= -->
+
+<section class="card">
+
+    <h2>Ejemplo de Sintaxis Jinja2</h2>
+
+    <p>
+        En Jinja2 podemos insertar variables dinámicas
+        o controlar la lógica de visualización del HTML.
+    </p>
+
+    <pre class="code-block">
+{% raw %}
+{{ variable }}
+
+{% if condicion %}
+   Contenido dinámico
+{% endif %}
+{% endraw %}
+    </pre>
+
+</section>
+
+
+<!-- ================= FLUJO CLIENTE-SERVIDOR ================= -->
+
+<section class="card">
+
+    <h2>Flujo Cliente - Servidor</h2>
+
+    <div class="flow">
+
+        <p><strong>Navegador</strong></p>
+        <p>↓</p>
+        <p><strong>HTTP Request (GET /)</strong></p>
+        <p>↓</p>
+        <p><strong>Flask ejecuta @app.route('/') </strong></p>
+        <p>↓</p>
+        <p><strong>Consulta SQLite</strong></p>
+        <p>↓</p>
+        <p><strong>render_template("index.html")</strong></p>
+        <p>↓</p>
+        <p><strong>Jinja2 genera HTML final</strong></p>
+        <p>↓</p>
+        <p><strong>Respuesta enviada al navegador</strong></p>
+
+    </div>
+
+</section>
+
+{% endblock %}
